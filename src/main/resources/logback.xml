@@ -1,0 +1,26 @@
+<configuration>
+<appender name = "Console" class="ch.qos.logback.core.ConsoleAppender">
+<encoder>
+<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+</encoder>
+</appender>
+
+<appender name="File"  class="ch.qos.logback.core.rolling.RollingFileAppender">
+	<file>
+		Cab-application.log
+	</file>
+<encoder>
+	<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+</encoder>
+<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+	<fileNamePattern>Ride-Service-%d{yy-MM-dd-HH-mm}.%i.log</fileNamePattern>
+	<maxFileSize>10MB</maxFileSize>
+</rollingPolicy>
+</appender>
+
+<root level="INFO">
+	<appender-ref ref="Console" />
+	<appender-ref ref="File" />
+</root>
+
+</configuration>
